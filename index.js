@@ -13,5 +13,5 @@ app.get('/exit', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console(`Server is running on port ${PORT} changed yo yo yo`);
+    console.(`Server is running on port ${PORT} changed yo yo yo`);
 });
