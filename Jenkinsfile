@@ -2,35 +2,30 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "my-node-app"
-        CONTAINER_NAME = "my-node-app"
-        PORT = "4000"
-        NODE_CONTAINER = "node:22" // Node.js Docker image
+        IMAGE_NAME = "nodejs-app"
+        CONTAINER_NAME = "nodejs-app-container"
+        PORT = "4000"  // Change if your app uses a different port
     }
 
     stages {
-        stage('Checkout') {
+        stage('Clone Repo') {
             steps {
-                checkout scm
-            }
-        }
-
-        stage('Install & Test') {
-            steps {
-                echo "📥 Installing dependencies and running tests..."
-                sh """
-                    docker run --rm -v \$PWD:/app -w /app ${NODE_CONTAINER} /bin/bash -c '
-                        npm install
-                        npm test || echo "No tests defined yet"
-                    '
-                """
+                echo "📦 Cloning repository..."
+                git branch: 'main', url: 'https://github.com/SKYNEET1/jenkins-tut.git'
             }
         }
 
         stage('Build Docker Image') {
             steps {
                 echo "🐳 Building Docker image..."
-                sh "docker build -t ${DOCKER_IMAGE} ."
+                sh "docker build -t ${IMAGE_NAME}:latest ."
+            }
+        }
+
+        stage('List Docker Images') {
+            steps {
+                echo "🖼️ Listing Docker images..."
+                sh "docker images | grep ${IMAGE_NAME}"
             }
         }
 
@@ -40,7 +35,7 @@ pipeline {
                 sh "docker rm -f ${CONTAINER_NAME} || true"
 
                 echo "🚀 Running new container..."
-                sh "docker run -d --name ${CONTAINER_NAME} -p ${PORT}:${PORT} ${DOCKER_IMAGE}"
+                sh "docker run -d --name ${CONTAINER_NAME} -p ${PORT}:${PORT} ${IMAGE_NAME}:latest"
             }
         }
     }
