@@ -15,14 +15,15 @@ pipeline {
             }
         }
 
-        stage('Install & Test') {
-            agent {
-                docker { image 'node:22' } // Use Node.js official Docker image
-            }
+        stage('Install Dependencies') {
             steps {
                 echo "📥 Installing npm packages..."
                 sh 'npm install'
+            }
+        }
 
+        stage('Test') {
+            steps {
                 echo "🧪 Running tests..."
                 sh 'npm test || echo "No tests defined yet"'
             }
