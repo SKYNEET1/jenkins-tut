@@ -5,27 +5,25 @@ pipeline {
         DOCKER_IMAGE = "my-node-app"
         CONTAINER_NAME = "my-node-app"
         PORT = "4000"
+        NODE_CONTAINER = "node:22" // Node.js Docker image
     }
 
     stages {
         stage('Checkout') {
             steps {
-                echo "📦 Checking out code..."
                 checkout scm
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Install & Test') {
             steps {
-                echo "📥 Installing npm packages..."
-                sh 'npm install'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo "🧪 Running tests..."
-                sh 'npm test || echo "No tests defined yet"'
+                echo "📥 Installing dependencies and running tests..."
+                sh """
+                    docker run --rm -v \$PWD:/app -w /app ${NODE_CONTAINER} /bin/bash -c '
+                        npm install
+                        npm test || echo "No tests defined yet"
+                    '
+                """
             }
         }
 
