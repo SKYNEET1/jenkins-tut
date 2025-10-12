@@ -2,50 +2,38 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "nodejs-app"
-        CONTAINER_NAME = "nodejs-app-container"
-        PORT = "4000"  // Change if your app uses a different port
+        IMAGE_NAME = "myapp-image"
+        IMAGE_TAG = "latest"
     }
 
     stages {
         stage('Clone Repo') {
             steps {
-                echo "📦 Cloning repository..."
-                git branch: 'main', url: 'https://github.com/SKYNEET1/jenkins-tut.git'
+                git branch: 'main', url: 'https://github.com/SKYNEET1/jenkins-tut'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo "🐳 Building Docker image..."
-                sh "docker build -t ${IMAGE_NAME}:latest ."
+                script {
+                    sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+                }
             }
         }
 
         stage('List Docker Images') {
             steps {
-                echo "🖼️ Listing Docker images..."
-                sh "docker images | grep ${IMAGE_NAME}"
-            }
-        }
-
-        stage('Run Container') {
-            steps {
-                echo "🚀 Stopping old container (if exists)..."
-                sh "docker rm -f ${CONTAINER_NAME} || true"
-
-                echo "🚀 Running new container..."
-                sh "docker run -d --name ${CONTAINER_NAME} -p ${PORT}:${PORT} ${IMAGE_NAME}:latest"
+                sh "docker images"
             }
         }
     }
 
     post {
         success {
-            echo "✅ Build & Deployment successful!"
+            echo "✅ Docker image built successfully: ${IMAGE_NAME}:${IMAGE_TAG}"
         }
         failure {
-            echo "❌ Build failed. Check logs."
+            echo "❌ Build failed!"
         }
     }
 }
