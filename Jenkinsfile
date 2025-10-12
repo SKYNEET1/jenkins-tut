@@ -16,14 +16,14 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+                    bat "docker build -t %IMAGE_NAME%:%IMAGE_TAG% ."
                 }
             }
         }
 
         stage('List Docker Images') {
             steps {
-                sh "docker images"
+                bat "docker images"
             }
         }
     }
