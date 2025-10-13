@@ -12,6 +12,14 @@ app.get('/exit', (req, res) => {
     process.exit(0); // This stops the server (not recommended in production)
 });
 
+app.get('equal', (req,res)=> {
+    const a = 10;
+    if(a===10){
+        return res.send('A is 10');
+    }
+    return res.send('A is not 10');
+});
+
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT} changed yo yo yo`);
+    console.log(`Server is running on port ${PORT} changed`);
 });

@@ -13,6 +13,18 @@ pipeline {
             }
         }
 
+        stage('Install Dependencies') {
+            steps {
+                bat "npm install"
+            }
+        }
+
+        stage('Code Lint') {
+            steps {
+                bat "npx eslint . --fix"
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 script {
@@ -21,9 +33,17 @@ pipeline {
             }
         }
 
+
+
         stage('List Docker Images') {
             steps {
                 bat "docker images"
+            }
+        }
+
+        stage('Run Docker Image') {
+            steps {
+                bat "docker run -d --name myapp-container %IMAGE_NAME%:%IMAGE_TAG%"
             }
         }
     }
@@ -37,3 +57,6 @@ pipeline {
         }
     }
 }
+
+// Echo is Groovy Script so we can use there ${}
+// For %IMAGE_NAME% Jenkins sends the entire line to Windows CMD
