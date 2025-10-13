@@ -2,7 +2,7 @@ FROM node
 
 WORKDIR /app/
 
-COPY package*./
+COPY package* ./
 
 RUN npm install
 
