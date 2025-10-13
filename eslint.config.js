@@ -1,12 +1,14 @@
-/* eslint-disable no-undef */
-export default {
-    env: {
-        node: true,
-        es2021: true,
+import globals from "globals";
+
+export default [
+  {
+    files: ["**/*.js"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.es2021 },
     },
-    extends: ["eslint:recommended"],
     rules: {
-        eqeqeq: ["error", "always"], // enforce ===
-        semi: ["error", "always"],   // enforce ;
+      eqeqeq: ["error", "always"],
+      semi: ["error", "always"],
     },
-};
+  },
+];
