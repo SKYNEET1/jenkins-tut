@@ -43,7 +43,7 @@ pipeline {
 
         stage('Run Docker Image') {
             steps {
-                bat "docker run -d --name myapp-container %IMAGE_NAME%:%IMAGE_TAG%"
+                bat "docker run -d --name myapp-container -p 4000:4000 %IMAGE_NAME%:%IMAGE_TAG%"
             }
         }
     }
